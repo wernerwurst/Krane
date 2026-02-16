@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEISKOPF EC - Startseite</title>
+    <meta name="author" content="Weiskopf EC">
+    <meta name="keywords" content="Weiskopf, Krantechnik, Fördertechnik, Sachverständige">
+    <meta name="description" content="Weiskopf EC - Ingenieur- und Expertenbüro für Kran- und Fördertechnik">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e6e9f0 100%);
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            height: 130px;
+            width: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Hauptbereich */
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr 300px;
+            gap: 30px;
+            background: white;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation */
+        .navigation {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .nav-button {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 5px 0;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            text-decoration: none;
+            color: #2c3e50;
+        }
+
+        .nav-button:hover {
+            background: #e6f0ff;
+            border-left: 4px solid #0066b3;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,102,179,0.1);
+        }
+
+        .nav-button.active {
+            background: #0066b3;
+            color: white;
+            border-left: 4px solid #003d66;
+        }
+
+        /* Hero Bereich (Mitte) */
+        .hero-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #eef2f6;
+        }
+
+        .hero-title {
+            color: #0066b3;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            color: #4a5568;
+            font-size: 20px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-text {
+            color: #2c3e50;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Kompetenz-Badges */
+        .competence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .competence-badge {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            color: #0066b3;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e6f0ff;
+        }
+
+        .competence-badge:hover {
+            transform: scale(1.05);
+            background: #0066b3;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,102,179,0.3);
+        }
+
+        /* Zertifikate */
+        .certificate-box {
+            background: #e6f0ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 4px solid #0066b3;
+            text-align: left;
+        }
+
+        .certificate-box p {
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .certificate-box strong {
+            color: #0066b3;
+        }
+
+        /* Bildergalerie rechts */
+        .image-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            border-radius: 0 0 20px 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer .copyright {
+            color: #0066b3;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0066b3, transparent);
+            margin: 20px 0;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .competence-badge {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .competence-badge:nth-child(1) { animation-delay: 0.1s; }
+        .competence-badge:nth-child(2) { animation-delay: 0.2s; }
+        .competence-badge:nth-child(3) { animation-delay: 0.3s; }
+        .competence-badge:nth-child(4) { animation-delay: 0.4s; }
+        .competence-badge:nth-child(5) { animation-delay: 0.5s; }
+        .competence-badge:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-container img {
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .competence-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container">
+                <img src="grafik/logo.gif" alt="Weiskopf EC Logo">
+                <img src="grafik/weiskopf1.gif" alt="Weiskopf">
+                <img src="grafik/weiskopf2.gif" alt="Engineering Consulting">
+                <img src="grafik/weiskopf3.gif" alt="Kran- und Fördertechnik">
+            </div>
+        </div>
+
+        <!-- Hauptbereich -->
+        <div class="main-content">
+            <!-- Linke Spalte: Navigation -->
+            <div class="navigation">
+                <a href="#" class="nav-button active">🏠 Home</a>
+                <a href="html/weiskopf.htm" class="nav-button">👥 Weiskopf EC</a>
+                <a href="html/kontakt.htm" class="nav-button">📞 Kontakt</a>
+                <a href="html/leistung.htm" class="nav-button">⚙️ Leistungsspektrum</a>
+            </div>
+
+            <!-- Mittlere Spalte: Hero Bereich -->
+            <div class="hero-section">
+                <h1 class="hero-title">WEISKOPF EC</h1>
+                <h2 class="hero-subtitle">Ingenieur- und Expertenbüro für Kran- und Fördertechnik</h2>
+                
+                <div class="hero-text">
+                    <p>Willkommen bei Ihren Experten für Kran- und Fördertechnik! 🏗️</p>
+                </div>
+
+                <!-- Kompetenz-Badges -->
+                <div class="competence-grid">
+                    <div class="competence-badge">🔧 Krantechnik</div>
+                    <div class="competence-badge">⚙️ Fördertechnik</div>
+                    <div class="competence-badge">📋 Gutachten</div>
+                    <div class="competence-badge">🔍 Prüfungen</div>
+                    <div class="competence-badge">📊 Beratung</div>
+                    <div class="competence-badge">🎓 Schulungen</div>
+                </div>
+
+                <!-- Zertifikats-Box -->
+                <div class="certificate-box">
+                    <p><strong>Öffentlich bestellte und vereidigte Sachverständige</strong></p>
+                    <p>✧ Mobile Krananlagen</p>
+                    <p>✧ Prüfungen nach UVV / BG-Vorschriften</p>
+                    <p>✧ SV-Gutachten und Wertgutachten</p>
+                </div>
+
+                <!-- Kurze Info -->
+                <p style="color: #666; margin-top: 20px; font-style: italic;">
+                    Seit über 20 Jahren Ihr Partner für Sicherheit und Kompetenz
+                </p>
+            </div>
+
+            <!-- Rechte Spalte: Bilder -->
+            <div class="image-gallery">
+                <img src="fotos/pic_1.jpg" alt="Kran im Einsatz" class="gallery-image">
+                <img src="grafik/gra_9.jpg" alt="Kran Detail" class="gallery-image">
+                <img src="grafik/gra_17.jpg" alt="Technik" class="gallery-image">
+                <img src="grafik/gra_18.jpg" alt="Ingenieurarbeit" class="gallery-image">
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <hr>
+            <p>© 2000-2024 Weiskopf EC Engineering Consulting</p>
+            <p class="copyright">Ingenieur- und Expertenbüro für Kran- und Fördertechnik</p>
+        </div>
+    </div>
+
+    <script>
+        // Smooth Scroll für interne Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
